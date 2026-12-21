@@ -210,6 +210,12 @@ var parseInputs = []string{
 	"http://user:pa:ss@host/",
 	"http://[::1%25]",
 	"http://[::1%25%20]",
+	"http://[::1%25]evil.com]", // golang/go#78569: text after the closing bracket
+	"%2F%2Fhost/x",             // golang/go#81292: escaped slashes without a scheme
+	"%2f%2fhost/x?q#f",
+	"http://u@//p", // userinfo and an empty host before a "//" path
+	"http://@//p",
+	"http:%2F%2F%2Fp",
 	"http://[::1:2:3:4:5:6:7:8]",
 	"http://[1:2:3:4:5:6:7::]",
 	"http://[1:2:3:4:5:6:7:]",
