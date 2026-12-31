@@ -71,12 +71,12 @@ jobs:
           cache: true
 
       - name: Lint
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: latest
 
       - name: Lint (benchmarks module)
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: latest
           working-directory: benchmarks
